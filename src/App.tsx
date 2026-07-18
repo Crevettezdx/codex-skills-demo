@@ -2,7 +2,12 @@ import { useState } from "react";
 import { BookingBoard } from "./components/BookingBoard";
 import { BookingForm } from "./components/BookingForm";
 import { DEMO_DATE, freshSeedBookings } from "./data/seed-bookings";
-import type { BookingDraft } from "./domain/booking";
+import {
+  bookingConflict,
+  bookingValidationError,
+  roomName,
+  type BookingDraft,
+} from "./domain/booking";
 
 interface Notice {
   tone: "neutral" | "success" | "error";
@@ -11,24 +16,54 @@ interface Notice {
 
 const INITIAL_NOTICE: Notice = {
   tone: "neutral",
-  message: "页面骨架已就绪，预约业务行为将在 Demo 中由 Codex 实现。",
+  message: "请选择会议室和时间段，创建下一次协作预约。",
 };
 
 function App() {
   const [bookings, setBookings] = useState(freshSeedBookings);
   const [notice, setNotice] = useState<Notice>(INITIAL_NOTICE);
 
-  function handleCreate(_draft: BookingDraft) {
+  function handleCreate(draft: BookingDraft) {
+    const validationError = bookingValidationError(draft);
+    if (validationError) {
+      setNotice({ tone: "error", message: validationError });
+      return;
+    }
+
+    const conflict = bookingConflict(draft, bookings);
+    if (conflict) {
+      setNotice({
+        tone: "error",
+        message: `${roomName(draft.roomId)}在 ${conflict.startTime}—${conflict.endTime} 已有预约，无法创建。`,
+      });
+      return;
+    }
+
+    const booking = {
+      ...draft,
+      id: `booking-${Date.now()}-${bookings.length + 1}`,
+      title: draft.title.trim(),
+    };
+    setBookings((currentBookings) => [...currentBookings, booking]);
     setNotice({
-      tone: "neutral",
-      message: "创建预约尚未实现，这是两个实验分支的共同起点。",
+      tone: "success",
+      message: `已为${roomName(booking.roomId)}创建「${booking.title}」预约。`,
     });
   }
 
-  function handleCancel(_bookingId: string) {
+  function handleCancel(bookingId: string) {
+    const booking = bookings.find((item) => item.id === bookingId);
+    if (!booking) {
+      setNotice({ tone: "error", message: "未找到要取消的预约。" });
+      return;
+    }
+
+    setBookings((currentBookings) =>
+      currentBookings.filter((item) => item.id !== bookingId),
+    );
     setNotice({
-      tone: "neutral",
-      message: "取消预约尚未实现，这是两个实验分支的共同起点。",
+      tone: "success",
+      message: `已取消「${booking.title}」预约。`,
     });
   }
 

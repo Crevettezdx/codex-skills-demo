@@ -30,3 +30,25 @@ export const TIME_OPTIONS = Array.from({ length: 19 }, (_, index) => {
 export function roomName(roomId: RoomId): string {
   return ROOMS.find((room) => room.id === roomId)?.name ?? roomId;
 }
+
+export function bookingConflict(
+  draft: BookingDraft,
+  bookings: Booking[],
+): Booking | undefined {
+  return bookings.find(
+    (booking) =>
+      booking.roomId === draft.roomId &&
+      draft.startTime < booking.endTime &&
+      draft.endTime > booking.startTime,
+  );
+}
+
+export function bookingValidationError(draft: BookingDraft): string | undefined {
+  if (!draft.title.trim()) {
+    return "请输入预约标题。";
+  }
+
+  if (draft.startTime >= draft.endTime) {
+    return "结束时间必须晚于开始时间。";
+  }
+}

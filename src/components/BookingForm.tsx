@@ -13,8 +13,8 @@ interface BookingFormProps {
 export function BookingForm({ onSubmit }: BookingFormProps) {
   const [roomId, setRoomId] = useState<RoomId>(ROOMS[0].id);
   const [title, setTitle] = useState("");
-  const [startTime, setStartTime] = useState("10:00");
-  const [endTime, setEndTime] = useState("11:00");
+  const [startTime, setStartTime] = useState("11:00");
+  const [endTime, setEndTime] = useState("12:00");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
