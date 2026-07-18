@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.local
+
+# Presenter-only material. Never commit these files to the demo's main branch.
+presenter-kit/

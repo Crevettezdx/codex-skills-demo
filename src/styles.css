@@ -1,0 +1,493 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #172032;
+  background: #eef1f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 5%, rgba(49, 76, 246, 0.11), transparent 28rem),
+    #eef1f6;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1440px, calc(100% - 48px));
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid rgba(24, 35, 58, 0.1);
+  border-radius: 28px;
+  background: #f9fafc;
+  box-shadow: 0 30px 70px rgba(39, 51, 79, 0.12);
+}
+
+.topbar,
+.hero,
+.workspace,
+footer {
+  padding-inline: clamp(24px, 4vw, 64px);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88px;
+  border-bottom: 1px solid #e5e8ef;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.brand,
+.date-block,
+.room-card header,
+.booking-row,
+.legend,
+footer {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: white;
+  background: #263cd7;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(38, 60, 215, 0.28);
+}
+
+.brand strong,
+.brand span,
+.date-block span,
+.date-block strong {
+  display: block;
+}
+
+.brand strong {
+  font-size: 15px;
+}
+
+.brand span,
+.date-block span {
+  color: #7b8394;
+  font-size: 12px;
+}
+
+.date-block {
+  gap: 16px;
+}
+
+.date-block strong {
+  font-size: 14px;
+}
+
+.hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 42px;
+  color: white;
+  background:
+    linear-gradient(115deg, rgba(18, 28, 62, 0.97), rgba(32, 50, 156, 0.92)),
+    #172032;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #5968db;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.hero .eyebrow {
+  color: #9eabff;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 16px 0 0;
+  color: #cbd1ef;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.reset-button {
+  flex: none;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.reset-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(520px, 1.75fr);
+  gap: 28px;
+  padding-top: 36px;
+  padding-bottom: 44px;
+}
+
+.workspace aside,
+.board {
+  min-width: 0;
+}
+
+.booking-form,
+.board {
+  border: 1px solid #e2e5ec;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 26px rgba(54, 64, 90, 0.06);
+}
+
+.booking-form {
+  padding: 26px;
+}
+
+.section-heading h2,
+.board-header h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.025em;
+}
+
+.section-heading p {
+  margin: 8px 0 24px;
+  color: #7a8293;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.booking-form label {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 16px;
+  color: #5e6676;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #dce0e9;
+  border-radius: 11px;
+  outline: none;
+  color: #172032;
+  background: #fafbfc;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+  border-color: #6674e8;
+  box-shadow: 0 0 0 3px rgba(67, 85, 224, 0.11);
+}
+
+.time-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: #2c43d8;
+  font-weight: 800;
+  box-shadow: 0 9px 20px rgba(44, 67, 216, 0.23);
+}
+
+.primary-button:hover {
+  background: #2135bd;
+}
+
+.notice {
+  display: flex;
+  gap: 11px;
+  margin-top: 14px;
+  padding: 15px;
+  border: 1px solid #dde2f4;
+  border-radius: 14px;
+  color: #56617c;
+  background: #f4f6ff;
+}
+
+.notice.success {
+  border-color: #c8eadb;
+  color: #24624b;
+  background: #effaf5;
+}
+
+.notice.error {
+  border-color: #f2cccc;
+  color: #8e3636;
+  background: #fff3f3;
+}
+
+.notice-icon {
+  display: grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: #7180c9;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.notice p {
+  margin: 1px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.board {
+  padding: 26px;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.legend {
+  gap: 15px;
+  color: #7a8292;
+  font-size: 12px;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot,
+.room-marker {
+  display: inline-block;
+  border-radius: 999px;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.cobalt {
+  background: #4059df;
+}
+
+.amber {
+  background: #e99f34;
+}
+
+.room-list {
+  display: grid;
+  gap: 16px;
+}
+
+.room-card {
+  overflow: hidden;
+  border: 1px solid #e5e8ef;
+  border-radius: 16px;
+}
+
+.room-card header {
+  gap: 12px;
+  padding: 17px 18px;
+  border-bottom: 1px solid #e9ebf1;
+  background: #f8f9fb;
+}
+
+.room-marker {
+  width: 5px;
+  height: 34px;
+}
+
+.room-card h3,
+.room-card p {
+  margin: 0;
+}
+
+.room-card h3 {
+  font-size: 14px;
+}
+
+.room-card header p {
+  margin-top: 3px;
+  color: #8a91a0;
+  font-size: 11px;
+}
+
+.booking-list {
+  padding: 7px 17px;
+}
+
+.booking-row {
+  min-height: 68px;
+  border-bottom: 1px solid #eceef3;
+}
+
+.booking-row:last-child {
+  border-bottom: 0;
+}
+
+.booking-row time {
+  display: grid;
+  flex: 0 0 54px;
+  color: #283044;
+  font-size: 12px;
+}
+
+.booking-row time span {
+  color: #969dac;
+  font-size: 10px;
+}
+
+.booking-accent {
+  width: 3px;
+  height: 33px;
+  margin-right: 13px;
+  border-radius: 3px;
+}
+
+.booking-title {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+
+.booking-title strong {
+  font-size: 13px;
+}
+
+.booking-title span {
+  color: #8b92a0;
+  font-size: 10px;
+}
+
+.ghost-button {
+  padding: 7px 10px;
+  border: 1px solid #e0e3e9;
+  border-radius: 8px;
+  color: #697183;
+  background: white;
+  font-size: 11px;
+}
+
+.ghost-button:hover {
+  border-color: #efb9b9;
+  color: #a53f3f;
+  background: #fff7f7;
+}
+
+.empty-state {
+  padding: 24px 0;
+  color: #9aa0ad;
+  text-align: center;
+  font-size: 12px;
+}
+
+footer {
+  justify-content: space-between;
+  min-height: 54px;
+  border-top: 1px solid #e4e7ed;
+  color: #8c93a1;
+  background: #f4f5f8;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .topbar,
+  .hero,
+  .workspace,
+  footer {
+    padding-inline: 18px;
+  }
+
+  .date-block span,
+  .legend,
+  footer span:last-child {
+    display: none;
+  }
+
+  .board-header {
+    align-items: start;
+  }
+}
